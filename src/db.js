@@ -9,7 +9,9 @@ if (!url) {
 const isProduction = url.includes('render.com');
 const pool = new Pool({
   connectionString: url,
-  ssl: isProduction ? { rejectUnauthorized: false } : false
+  ssl: {
+    rejectUnauthorized: false
+  }
 });
 
 module.exports = {
